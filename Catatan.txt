@@ -1,0 +1,14 @@
+buka modul tentang migration user
+
+untuk uts membuat CRUD, bikin generate model dan migrate bersamaan "php artisan make:model produk -m", ikuti contoh yg
+ada di soal, boleh ditambah atau di kurang lalu jalankan "php artisan migrate".
+
+tambahkan di fillabel yg ada di model user, tambahkan apa yg ditambahkan di migration.
+
+model -> views -> controller (mvc)
+
+baut file user dan tambahakkn route lalu cek apakah muncul halaman usernya
+
+buka model, copy fillabel, tanya ai "(paste fillabel), buatkan form dengan field dengan mengikuti
+contoh layout user index", saat ngoding perhatikan ini: breadcrumbs menjadi User Management > Create,
+titel: Create User Management,from mengganti table di index, sebagai layoutnya
