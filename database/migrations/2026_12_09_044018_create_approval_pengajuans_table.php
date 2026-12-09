@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('approval_pengajuans', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('pengajuan_id')->index();
+            $table->foreignId('approver_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('tahap_approval', 100);
+            $table->string('status_approval', 50)->default('menunggu');
+            $table->text('catatan')->nullable();
+            $table->date('tanggal_approval')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('approval_pengajuans');
+    }
+};

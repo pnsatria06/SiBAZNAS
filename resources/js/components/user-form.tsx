@@ -29,7 +29,7 @@ export default function UserForm({ action, method, roles, user }: Props) {
     const { data, setData, post, put, processing, errors } = useForm({
         name: user?.name ?? '',
         email: user?.email ?? '',
-        role: user?.role ?? 'user',
+        role: user?.role ?? (roles.includes('administrator') ? 'administrator' : roles[0] ?? ''),
         is_active: user?.is_active ?? true,
         password: '',
         password_confirmation: '',
@@ -87,7 +87,9 @@ export default function UserForm({ action, method, roles, user }: Props) {
                         </SelectTrigger>
                         <SelectContent className="w-full">
                             {roles.map((r) => (
-                                <SelectItem key={r} value={r} className="py-3 text-base">{r}</SelectItem>
+                                <SelectItem key={r} value={r} className="py-3 text-base">
+                                    {r.replaceAll('_', ' ').replace(/\b\w/g, (char) => char.toUpperCase())}
+                                </SelectItem>
                             ))}
                         </SelectContent>
                     </Select>

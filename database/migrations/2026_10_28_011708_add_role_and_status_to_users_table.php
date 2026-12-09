@@ -13,10 +13,18 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->enum('role', [
-                'admin',
-                'manager',
-                'user'
-            ])->default('user')->after('email');
+                'administrator',
+                'ketua',
+                'wakil_ketua1',
+                'wakil_ketua2',
+                'wakil_ketua3',
+                'wakil_ketua4',
+                'kepapa_pelaksana',
+                'divisi1',
+                'divisi2',
+                'divisi3',
+                'divisi4',
+            ])->default('administrator')->after('email');
             $table->boolean('is_active')->default(true)->after('role');
         });
     }

@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, BoxIcon, FolderGit2, LayoutGrid, Users2 } from 'lucide-react';
+import { BookOpen, BoxIcon, FolderGit2, LayoutGrid, User2Icon, Users2 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -36,6 +36,18 @@ const mainNavItems: NavItem[] = [
         href: products(),
         icon: BoxIcon,
     },
+
+    {
+        title: 'Muzaki',
+        href: '/muzaki',
+        icon: User2Icon,
+    },
+
+    {
+        title: 'Approval',
+        href: '/approval',
+        icon: BookOpen,
+    }
 ];
 
 const footerNavItems: NavItem[] = [

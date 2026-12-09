@@ -32,7 +32,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
-    public const ROLES = ['admin', 'manager', 'user'];
+    public const ROLES = ['administrator', 'ketua', 'wakil_ketua1', 'wakil_ketua2', 'wakil_ketua3', 'wakil_ketua4', 'kepapa_pelaksana', 'divisi1', 'divisi2', 'divisi3', 'divisi4'];
     protected $fillable = ['name', 'email', 'password', 'role', 'is_active'];
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
